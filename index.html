@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+<title>學生 Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--font:'Inter','Noto Sans TC',-apple-system,sans-serif;
+--accent:#6c5ce7;--accent-l:#f3effe;--accent-d:#5a4bd1;
+--green:#10b981;--green-l:#ecfdf5;--rose:#f43f5e;--rose-l:#fef1f3;
+--amber:#f59e0b;--amber-l:#fefce8;--blue:#4a7dff;--blue-l:#eef3ff;
+--g0:#fff;--g50:#fafafa;--g100:#f5f5f5;--g200:#e5e5e5;--g300:#d4d4d4;--g400:#a3a3a3;--g500:#737373;--g600:#525252;--g700:#404040;--g800:#262626;--g900:#171717;
+--r:20px;--rs:14px;
+--sh:0 1px 3px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.06);
+--sh-lg:0 4px 24px rgba(0,0,0,.1);
+--ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--g50);color:var(--g800);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:100px;overflow-x:hidden}
+.container{max-width:480px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.container{max-width:560px}}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);border-radius:24px;padding:28px 24px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 32px rgba(15,52,96,.3)}
+.hero::before{content:'';position:absolute;top:-60%;right:-30%;width:250px;height:250px;background:radial-gradient(circle,rgba(108,92,231,.2) 0%,transparent 70%);border-radius:50%}
+.card{background:var(--g0);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid rgba(0,0,0,.04)}
+.card-accent{border-left:4px solid var(--accent)}
+.sec-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.btn{padding:12px 18px;border:none;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s var(--ease);display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn:active{transform:scale(.96)}
+.btn-dark{background:var(--g900);color:#fff}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;box-shadow:0 4px 16px rgba(108,92,231,.3)}
+.btn-outline{background:transparent;color:var(--g700);border:1.5px solid var(--g200)}
+.btn-sm{padding:8px 14px;font-size:12px;width:auto;border-radius:10px}
+.tag{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;margin:2px;background:var(--accent-l);color:var(--accent)}
+.prog-bar{height:6px;background:var(--g100);border-radius:6px;overflow:hidden;margin:8px 0}
+.prog-fill{height:100%;border-radius:6px;transition:width .4s var(--ease)}
+.ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a29bfe);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0}
+.empty{text-align:center;padding:48px 20px;color:var(--g400);font-size:13px}
+.empty-ico{font-size:48px;margin-bottom:10px}
+.fade-in{animation:fadeIn .35s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--g900);color:#fff;padding:12px 24px;border-radius:24px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:.3s var(--ease);pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.btm-nav{position:fixed;bottom:0;left:0;right:0;z-index:200;padding:0 16px env(safe-area-inset-bottom,8px)}
+.btm-nav-inner{max-width:420px;margin:0 auto 8px;background:var(--g0);border-radius:28px;box-shadow:0 -1px 0 rgba(0,0,0,.03),0 8px 32px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around;padding:6px 8px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border:none;background:transparent;color:var(--g400);font-size:10px;font-weight:500;cursor:pointer;transition:.2s;border-radius:16px;min-width:44px}
+.nav-item.active{color:var(--accent);font-weight:700}
+.nav-item .ni{font-size:20px;line-height:1}
+.notif-card{background:linear-gradient(135deg,#faf5ff,#ede9fe);border:2px solid #e9d5ff;border-radius:20px;padding:20px;margin-bottom:14px}
+.notif-card h3{font-size:16px;font-weight:800;color:#5b21b6;margin-bottom:12px}
+.notif-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g700);margin-bottom:8px}
+.notif-row .ico{width:28px;height:28px;border-radius:8px;background:rgba(109,40,217,.08);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.seg-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--g100)}
+.seg-item:last-child{border-bottom:none}
+.seg-time{font-size:11px;color:var(--g400);min-width:70px;font-weight:600}
+.seg-name{font-size:13px;font-weight:600;flex:1}
+.seg-badge{font-size:10px;background:rgba(108,92,231,.1);color:var(--accent);padding:3px 8px;border-radius:6px;font-weight:600;text-decoration:none}
+.skill-card{background:var(--g0);border-radius:16px;padding:14px;border:1px solid var(--g100);margin-bottom:8px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px}
+.skill-card:active{transform:scale(.98)}
+.skill-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shop-item{background:var(--g0);border-radius:16px;overflow:hidden;border:1px solid var(--g100);cursor:pointer;transition:.2s}
+.shop-item:active{transform:scale(.97)}
+.shop-img{width:100%;aspect-ratio:1;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden}
+.shop-img img{width:100%;height:100%;object-fit:cover}
+.shop-info{padding:10px 12px}
+.shop-name{font-size:12px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shop-price{font-size:14px;font-weight:800;color:var(--green)}
+.art-card{background:var(--g0);border-radius:16px;padding:16px;margin-bottom:10px;border:1px solid var(--g100);cursor:pointer;transition:.2s}
+.art-card:active{transform:scale(.98)}
+.art-cat{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.art-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.art-excerpt{font-size:12px;color:var(--g500);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art-date{font-size:10px;color:var(--g400);margin-top:6px}
+.pg-back{width:36px;height:36px;border-radius:50%;background:var(--g100);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:.15s}
+.pg-back:active{background:var(--g200);transform:scale(.92)}
+.hw-card{background:var(--amber-l);border:1.5px solid rgba(245,158,11,.2);border-radius:16px;padding:16px;margin-bottom:12px}
+.hw-card h4{font-size:13px;font-weight:700;color:#92400e;margin-bottom:8px}
+.hw-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#78350f;margin-bottom:4px}
+.hw-dot{width:5px;height:5px;border-radius:50%;background:#f59e0b;flex-shrink:0}
+.skill-view-status{text-align:center;margin-bottom:20px}
+.skill-view-circle{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
+.tl-item{background:var(--g0);border-radius:12px;padding:12px;margin-bottom:6px;border-left:3px solid var(--g200)}
+.tl-date{font-size:10px;font-weight:700;color:var(--g500)}
+.vid-submit{background:var(--accent-l);border:1.5px solid rgba(108,92,231,.2);border-radius:16px;padding:16px;margin-bottom:16px}
+.vid-submit h4{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.m-input{width:100%;border:1.5px solid var(--g200);border-radius:12px;padding:11px 14px;font-size:14px;font-family:var(--font);background:var(--g0);transition:.2s}
+.m-input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px rgba(108,92,231,.1)}
+.loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;color:var(--g400)}
+.loading-screen .spin{width:40px;height:40px;border:3px solid var(--g200);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"><div class="container" style="padding-top:40px"><div class="loading-screen"><div class="spin"></div><div style="font-size:13px">載入中…</div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const CLOUD_URL='https://script.google.com/macros/s/AKfycby_8wGX3bDydGURkL5LvtDy_IQpfAZpfScorO1ZDBI-7K-uvZxT4U5cGF-nW5z0PgAnWg/exec';
+const CLOUD_TOKEN='mySecret2026';
+const CLOUD_FILE='lesson_plan_v1.txt';
+const SC=[{id:'none',label:'未接觸',color:'#d4d4d4',emoji:'⚪'},{id:'red',label:'需要協助',color:'#dc2626',emoji:'🔴'},{id:'orange',label:'需要提示',color:'#ea580c',emoji:'🟠'},{id:'yellow',label:'偶爾成功',color:'#d97706',emoji:'🟡'},{id:'green',label:'穩定掌握',color:'#16a34a',emoji:'🟢'},{id:'blue',label:'可示範',color:'#2563eb',emoji:'🔵'}];
+const DIFF_LABELS={simplified:'🟡 簡化',basic:'🔵 基礎',standard:'🟢 標準',challenge:'🔴 挑戰'};
+
+var DATA=null;
+var STU=null;
+var STU_ID=new URLSearchParams(window.location.search).get('stuId');
+var S={sub:'home',page:'home',selSkill:null,selFw:null,selPlan:null,selCls:null,selProduct:null,selArticle:null,shopFilter:'all'};
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function dateStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function gSC(id){return SC.find(s=>s.id===id)||SC[0]}
+function gFw(id){return(DATA.frameworks||[]).find(f=>f.id===id)}
+function gStuSP(skId){if(!STU||!STU.skillProgress)return null;return STU.skillProgress[skId]||null}
+function fwProgress(fw){var total=0,done=0;(fw.levels||[]).forEach(lv=>{(lv.skills||[]).forEach(sk=>{total++;var sp=gStuSP(sk.id);if(sp&&(sp.status==='green'||sp.status==='blue'))done++;(sk.variations||[]).forEach(v=>{total++;var vp=gStuSP(v.id);if(vp&&(vp.status==='green'||vp.status==='blue'))done++})})});return{total:total,done:done,pct:total>0?Math.round(done/total*100):0}}
+
+function findStudent(){
+if(!DATA||!STU_ID)return null;
+var classes=DATA.classes||[];
+for(var i=0;i<classes.length;i++){
+if(classes[i].students){var f=classes[i].students.find(s=>s.id===STU_ID);if(f)return f}}
+return null}
+
+function getStuClasses(){
+if(!DATA||!STU_ID)return[];
+return(DATA.classes||[]).filter(c=>c.students&&c.students.some(s=>s.id===STU_ID))}
+
+function getStuLessons(){
+var lessons=[];var classes=getStuClasses();
+classes.forEach(function(c){
+(DATA.plans||[]).filter(p=>p.classId===c.id).forEach(function(p){
+var a=p.attendance&&p.attendance[STU_ID];var st=a?(typeof a==='string'?a:a.status):null;
+if(st==='present'||st==='late')lessons.push({plan:p,cls:c})})});
+lessons.sort(function(a,b){return a.plan.date>b.plan.date?-1:1});return lessons}
+
+function getNextLesson(){
+var today=dateStr();var classes=getStuClasses();var next=null;
+classes.forEach(function(c){
+(DATA.plans||[]).filter(p=>p.classId===c.id&&p.date>=today).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(p){if(!next)next={plan:p,cls:c}})});return next}
+
+function getStuReport(plan){
+if(plan.reflection&&plan.reflection.studentResults&&plan.reflection.studentResults[STU_ID]){
+var sr=plan.reflection.studentResults[STU_ID];
+return{performance:sr.result||'',feedback:sr.notes||'',nextTask:sr.next||''}}
+return null}
+
+function getAttRate(){
+var recs=0,here=0;getStuClasses().forEach(function(c){
+(DATA.plans||[]).filter(p=>p.classId===c.id).forEach(function(p){
+if(p.attendance&&p.attendance[STU_ID]){var a=p.attendance[STU_ID];var st=typeof a==='string'?a:a.status;if(st){recs++;if(st==='present'||st==='late')here++}}})});
+return{total:recs,here:here,rate:recs>0?Math.round(here/recs*100):null}}
+
+function cloudLoad(cb){
+fetch(CLOUD_URL+'?token='+encodeURIComponent(CLOUD_TOKEN)+'&file='+encodeURIComponent(CLOUD_FILE))
+.then(r=>r.json()).then(res=>{
+if(res.ok){try{DATA=JSON.parse(res.data);STU=findStudent()}catch(e){}}
+if(cb)cb()}).catch(()=>{if(cb)cb()})}
+
+function cloudSave(){
+if(!DATA)return;
+fetch(CLOUD_URL,{method:'POST',body:JSON.stringify({token:CLOUD_TOKEN,file:CLOUD_FILE,data:JSON.stringify(DATA)})})
+.then(r=>r.json()).then(res=>{if(res.ok)toast('✅ 已儲存')}).catch(()=>toast('❌ 儲存失敗'))}
+
+function R(){
+var app=document.getElementById('app');
+if(!DATA||!STU){app.innerHTML='<div class="container" style="padding-top:40px"><div class="empty"><div class="empty-ico">🔒</div>搵唔到學生資料<br><span style="font-size:11px;color:var(--g400)">請確認連結正確</span></div></div>';return}
+var h='<div class="container" style="padding-top:20px">';
+if(S.page==='lessonDetail')h+=pgLessonDetail();
+else if(S.page==='skillView')h+=pgSkillView();
+else if(S.page==='shopDetail')h+=pgShopDetail();
+else if(S.page==='articleDetail')h+=pgArticleDetail();
+else if(S.sub==='home')h+=pgHome();
+else if(S.sub==='lessons')h+=pgLessons();
+else if(S.sub==='skills')h+=pgSkills();
+else if(S.sub==='shop')h+=pgShop();
+else if(S.sub==='articles')h+=pgArticles();
+else h+=pgHome();
+h+='</div>'+btmNav();app.innerHTML=h;scrollTo(0,0)}
+
+function btmNav(){
+var tabs=[{id:'home',ico:'🏠',label:'主頁'},{id:'lessons',ico:'📖',label:'課堂'},{id:'skills',ico:'⚡',label:'技能'},{id:'shop',ico:'🛍️',label:'商舖'},{id:'articles',ico:'📚',label:'文章'}];
+var h='<div class="btm-nav"><div class="btm-nav-inner">';
+tabs.forEach(t=>{h+='<button class="nav-item'+(S.sub===t.id&&!S.page.startsWith('l')&&!S.page.startsWith('sk')&&!S.page.startsWith('sh')&&!S.page.startsWith('ar')?' active':'')+'" onclick="S.sub=\''+t.id+'\';S.page=\'home\';R()"><span class="ni">'+t.ico+'</span>'+t.label+'</button>'});
+return h+'</div></div>'}
+
+/* ====== HOME ====== */
+function pgHome(){
+var displayName=STU.displayName||STU.name;
+var attR=getAttRate();
+var next=getNextLesson();
+var h='<div class="hero fade-in" style="position:relative;z-index:1"><div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="ava">'+esc(displayName.charAt(0))+'</div><div><div style="font-size:18px;font-weight:700">Hey, '+esc(displayName)+'</div><div style="font-size:12px;opacity:.6">準備好未？💪</div></div></div>';
+if(attR.rate!==null)h+='<div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;opacity:.7">出席率</span><span style="font-size:20px;font-weight:800">'+attR.rate+'%</span></div>';
+h+='</div>';
+
+if(next){var np=next.plan,nc=next.cls;
+h+='<div class="notif-card fade-in"><h3>‼️ '+esc(np.date)+'（'+(nc?esc(nc.name):'')+'）通知</h3>';
+if(np.venue)h+='<div class="notif-row"><div class="ico">📍</div><div><strong>地點：</strong>'+esc(np.venue)+'</div></div>';
+h+='<div class="notif-row"><div class="ico">🕐</div><div><strong>日期：</strong>'+esc(np.date)+'</div></div>';
+if(np.segments&&np.segments.length){
+h+='<div style="margin-top:14px;font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:8px">📋 今堂主題：</div>';
+np.segments.forEach(function(seg){
+h+='<div class="seg-item"><div class="seg-time">'+seg.duration+'\'</div><div class="seg-name">'+esc(seg.name||'')+'</div>';
+if(seg.videoUrl)h+='<a href="'+esc(seg.videoUrl)+'" target="_blank" class="seg-badge">▶ 片</a>';
+h+='</div>'})}
+if(np.homework){h+='<div style="margin-top:14px;font-size:12px;font-weight:700;color:#5b21b6;margin-bottom:6px">🎒 記得預備：</div><div style="font-size:12px;color:#78350f;white-space:pre-wrap;line-height:1.8">'+esc(np.homework)+'</div>'}
+h+='</div>'}
+
+var lessons=getStuLessons();
+if(lessons.length&&lessons[0].plan.homework){
+h+='<div class="hw-card"><h4>🏠 回家練習</h4>';
+lessons[0].plan.homework.split('\n').forEach(function(line){if(line.trim())h+='<div class="hw-item"><div class="hw-dot"></div>'+esc(line.trim())+'</div>'});h+='</div>'}
+
+var frameworks=DATA.frameworks||[];
+if(frameworks.length){h+='<div class="sec-title">⚡ 技能概覽</div>';
+frameworks.slice(0,2).forEach(function(fw){var fp=fwProgress(fw);
+h+='<div class="card" style="cursor:pointer" onclick="S.sub=\'skills\';S.page=\'home\';R()"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">'+fw.emoji+'</span><div style="flex:1"><div style="font-size:14px;font-weight:700">'+esc(fw.sport)+'</div><div class="prog-bar"><div class="prog-fill" style="width:'+fp.pct+'%;background:var(--accent)"></div></div></div><span style="font-size:14px;font-weight:800;color:var(--accent)">'+fp.pct+'%</span></div></div>'})}
+
+var products=(DATA.products||[]).filter(p=>p.featured&&p.visible!==false);
+if(products.length){h+='<div class="sec-title">🛍️ 推薦</div><div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:8px">';
+products.slice(0,4).forEach(function(prod){
+h+='<div style="min-width:130px;background:var(--g0);border-radius:12px;overflow:hidden;flex-shrink:0;cursor:pointer;border:1px solid var(--g100);box-shadow:var(--sh)" onclick="S.selProduct=\''+prod.id+'\';S.page=\'shopDetail\';R()">';
+if(prod.image)h+='<img src="'+esc(prod.image)+'" style="width:100%;height:90px;object-fit:cover">';
+else h+='<div style="width:100%;height:90px;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:28px">🛍️</div>';
+h+='<div style="padding:8px 10px"><div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(prod.name)+'</div><div style="font-size:13px;font-weight:800;color:var(--green)">$'+prod.price+'</div></div></div>'});
+h+='</div>'}
+
+var articles=(DATA.articles||[]).filter(a=>a.published!==false);
+if(articles.length){h+='<div class="sec-title">📚 最新文章</div>';
+articles.slice(0,2).forEach(function(art){h+='<div class="art-card" onclick="S.selArticle=\''+art.id+'\';S.page=\'articleDetail\';R()"><div class="art-title">'+esc(art.title)+'</div><div class="art-date">'+esc(art.date||'')+'</div></div>'})}
+return h}
+
+/* ====== LESSONS ====== */
+function pgLessons(){
+var lessons=getStuLessons();
+var h='<div class="sec-title fade-in">📖 課堂紀錄</div>';
+if(!lessons.length)return h+'<div class="empty"><div class="empty-ico">📖</div>暫無課堂紀錄</div>';
+lessons.forEach(function(les){
+var report=getStuReport(les.plan);var hasReport=report&&(report.performance||report.feedback||report.nextTask);
+h+='<div class="card" style="cursor:pointer" onclick="S.selPlan=\''+les.plan.id+'\';S.selCls=\''+les.cls.id+'\';S.page=\'lessonDetail\';R()"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:14px;font-weight:700">'+esc(les.plan.date)+'</div><div style="font-size:11px;color:var(--g400)">'+esc(les.cls.name)+'</div></div><div style="display:flex;align-items:center;gap:6px">';
+if(hasReport)h+='<span class="tag" style="background:var(--green-l);color:var(--green)">📝</span>';
+h+='<span style="color:var(--g300)">›</span></div></div></div>'});return h}
+
+function pgLessonDetail(){
+var plan=(DATA.plans||[]).find(p=>p.id===S.selPlan);
+if(!plan){S.page='home';S.sub='lessons';R();return''}
+var cls=(DATA.classes||[]).find(c=>c.id===S.selCls);
+var report=getStuReport(plan);
+var h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px" class="fade-in"><button class="pg-back" onclick="S.page=\'home\';S.sub=\'lessons\';R()">‹</button><div style="flex:1"><div style="font-size:16px;font-weight:800">'+esc(plan.date)+'</div><div style="font-size:11px;color:var(--g400)">'+(cls?esc(cls.name):'')+'</div></div></div>';
+if(plan.venue)h+='<div class="card" style="display:flex;align-items:center;gap:10px;padding:14px"><span style="font-size:18px">📍</span><div style="font-size:13px;font-weight:600">'+esc(plan.venue)+'</div></div>';
+if(report&&(report.performance||report.feedback||report.nextTask)){
+h+='<div class="card card-accent" style="border-left-color:var(--green)"><div style="font-size:14px;font-weight:800;margin-bottom:12px">📝 獨立報告</div>';
+if(report.performance)h+='<div style="margin-bottom:10px"><div style="font-size:10px;color:var(--g400);font-weight:600">表現</div><div style="font-size:14px;font-weight:700">'+esc(report.performance)+'</div></div>';
+if(report.feedback)h+='<div style="margin-bottom:10px"><div style="font-size:10px;color:var(--g400);font-weight:600">觀察</div><div style="font-size:13px;background:var(--g50);padding:10px;border-radius:10px">'+esc(report.feedback)+'</div></div>';
+if(report.nextTask)h+='<div><div style="font-size:10px;color:var(--g400);font-weight:600">下堂建議</div><div style="font-size:13px;background:var(--accent-l);padding:10px;border-radius:10px">🎯 '+esc(report.nextTask)+'</div></div>';
+h+='</div>'}
+if(plan.segments&&plan.segments.length){
+h+='<div class="sec-title">📋 課堂內容</div>';
+plan.segments.forEach(function(seg,i){
+h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:11px;color:var(--accent);font-weight:700">環節 '+(i+1)+'</span><span style="font-size:12px;font-weight:700;color:var(--accent)">'+seg.duration+'\'</span></div>';
+h+='<div style="font-size:14px;font-weight:700;margin-bottom:4px">'+esc(seg.name||'')+'</div>';
+if(seg.desc)h+='<div style="font-size:12px;color:var(--g600);white-space:pre-wrap">'+esc(seg.desc)+'</div>';
+if(seg.videoUrl)h+='<a href="'+esc(seg.videoUrl)+'" target="_blank" style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:6px 12px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;text-decoration:none">▶ 播放</a>';
+h+='</div>'})}
+if(plan.homework)h+='<div class="hw-card"><h4>📝 功課</h4><div style="font-size:12px;color:#78350f;white-space:pre-wrap">'+esc(plan.homework)+'</div></div>';
+return h}
+
+/* ====== SKILLS ====== */
+function pgSkills(){
+var frameworks=DATA.frameworks||[];
+var h='<div class="sec-title fade-in">⚡ 我嘅技能</div>';
+if(!frameworks.length)return h+'<div class="empty"><div class="empty-ico">🌳</div>教練未設定技能樹</div>';
+frameworks.forEach(function(fw){var fp=fwProgress(fw);
+h+='<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:28px">'+fw.emoji+'</span><div style="flex:1"><div style="font-size:16px;font-weight:700">'+esc(fw.sport)+'</div><div class="prog-bar"><div class="prog-fill" style="width:'+fp.pct+'%;background:var(--accent)"></div></div></div><span style="font-size:14px;font-weight:800;color:var(--accent)">'+fp.pct+'%</span></div>';
+(fw.levels||[]).forEach(function(lv){
+h+='<div style="font-size:11px;font-weight:700;color:var(--accent);margin:10px 0 6px">'+esc(lv.name)+'</div>';
+(lv.skills||[]).forEach(function(sk){var sp=gStuSP(sk.id);var sc=gSC(sp?sp.status:'none');
+h+='<div class="skill-card" onclick="S.selSkill=\''+sk.id+'\';S.selFw=\''+fw.id+'\';S.page=\'skillView\';R()"><div class="skill-dot" style="background:'+sc.color+'22;border:2px solid '+sc.color+'">'+sc.emoji+'</div><div style="flex:1"><div style="font-size:13px;font-weight:700">'+esc(sk.name)+'</div><div style="font-size:10px;color:var(--g400)">'+sc.label+'</div></div><span style="color:var(--g300)">›</span></div>'})});
+h+='</div>'});return h}
+
+function pgSkillView(){
+var fw=gFw(S.selFw);var skill=null;
+if(fw)(fw.levels||[]).forEach(lv=>{(lv.skills||[]).forEach(sk=>{if(sk.id===S.selSkill)skill=sk;(sk.variations||[]).forEach(v=>{if(v.id===S.selSkill)skill=v})})});
+if(!skill){S.page='home';S.sub='skills';R();return''}
+var sp=gStuSP(skill.id)||{status:'none',timeline:[]};var sc=gSC(sp.status);
+var h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px"><button class="pg-back" onclick="S.page=\'home\';S.sub=\'skills\';R()">‹</button><div style="flex:1;font-size:18px;font-weight:800">'+esc(skill.name)+'</div></div>';
+h+='<div class="skill-view-status"><div class="skill-view-circle" style="background:'+sc.color+'22;border:3px solid '+sc.color+';box-shadow:0 0 30px '+sc.color+'22">'+sc.emoji+'</div><div style="font-size:16px;font-weight:700;color:'+sc.color+'">'+sc.label+'</div></div>';
+h+='<div class="vid-submit"><h4>📹 上載練習影片</h4><input id="stuVidUrl" class="m-input" placeholder="貼入影片連結" style="margin-bottom:8px"><input id="stuVidNote" class="m-input" placeholder="備註" style="margin-bottom:8px"><button class="btn btn-accent" onclick="stuSubmitVideo(\''+skill.id+'\')">📤 提交</button></div>';
+if(sp.timeline&&sp.timeline.length){h+='<div class="sec-title">📅 歷史</div>';
+sp.timeline.slice().reverse().forEach(function(tl){var tc=gSC(tl.status);
+h+='<div class="tl-item" style="border-left-color:'+tc.color+'"><div style="display:flex;justify-content:space-between"><span class="tl-date">'+esc(tl.date)+'</span><span style="font-size:10px;color:'+tc.color+'">'+tc.emoji+'</span></div>';
+if(tl.reviewed)h+='<div style="font-size:11px;color:var(--green);margin-top:4px">✅ 已批改'+(tl.feedback?' — '+esc(tl.feedback):'')+'</div>';
+else h+='<div style="font-size:10px;color:var(--g400);margin-top:4px">⏳ 等待批改</div>';
+if(tl.videoUrl)h+='<a href="'+esc(tl.videoUrl)+'" target="_blank" style="font-size:11px;color:var(--accent);text-decoration:none;margin-top:4px;display:block">▶ 影片</a>';
+h+='</div>'})}
+return h}
+
+function stuSubmitVideo(skId){
+var url=document.getElementById('stuVidUrl').value.trim();
+if(!url){toast('請貼入連結');return}
+if(!STU.skillProgress)STU.skillProgress={};
+if(!STU.skillProgress[skId])STU.skillProgress[skId]={status:'none',timeline:[]};
+STU.skillProgress[skId].timeline.push({id:uid(),date:dateStr(),status:'yellow',videoUrl:url,note:document.getElementById('stuVidNote').value.trim()||'學生提交',reviewed:false});
+STU.skillProgress[skId].status='yellow';
+cloudSave();toast('✅ 已提交！');R()}
+
+/* ====== SHOP ====== */
+function pgShop(){
+var products=(DATA.products||[]).filter(p=>p.visible!==false);
+var h='<div class="sec-title fade-in">🛍️ 商舖</div>';
+if(!products.length)return h+'<div class="empty"><div class="empty-ico">🛍️</div>暫無商品</div>';
+h+='<div class="shop-grid">';
+products.forEach(function(prod){
+h+='<div class="shop-item" onclick="S.selProduct=\''+prod.id+'\';S.page=\'shopDetail\';R()"><div class="shop-img">';
+if(prod.image)h+='<img src="'+esc(prod.image)+'">';else h+='🛍️';
+h+='</div><div class="shop-info"><div class="shop-name">'+esc(prod.name)+'</div><div class="shop-price">$'+prod.price+'</div></div></div>'});
+h+='</div>';return h}
+
+function pgShopDetail(){
+var prod=(DATA.products||[]).find(p=>p.id===S.selProduct);
+if(!prod){S.page='home';S.sub='shop';R();return''}
+var h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><button class="pg-back" onclick="S.page=\'home\';S.sub=\'shop\';R()">‹</button><div style="flex:1;font-size:16px;font-weight:700">商品詳情</div></div>';
+h+='<div style="width:100%;aspect-ratio:1;background:var(--g100);border-radius:16px;overflow:hidden;margin-bottom:16px">';
+if(prod.image)h+='<img src="'+esc(prod.image)+'" style="width:100%;height:100%;object-fit:cover">';
+else h+='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px">🛍️</div>';h+='</div>';
+h+='<h2 style="font-size:20px;font-weight:800;margin-bottom:6px">'+esc(prod.name)+'</h2>';
+h+='<div style="font-size:24px;font-weight:900;color:var(--green);margin-bottom:14px">$'+prod.price+'</div>';
+if(prod.description)h+='<div style="font-size:14px;color:var(--g600);line-height:1.8;white-space:pre-wrap;margin-bottom:16px">'+esc(prod.description)+'</div>';
+if(prod.sizes)h+='<div style="margin-bottom:16px"><div style="font-size:12px;font-weight:700;color:var(--g500);margin-bottom:6px">尺碼</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+prod.sizes.split(',').map(s=>'<span style="padding:6px 14px;border-radius:10px;border:1.5px solid var(--g200);font-size:12px">'+esc(s.trim())+'</span>').join('')+'</div></div>';
+var brand=DATA.brand||{};
+h+='<div style="display:flex;gap:10px">';
+if(prod.orderLink)h+='<a href="'+esc(prod.orderLink)+'" target="_blank" class="btn btn-accent" style="text-decoration:none;flex:1">🛒 購買</a>';
+if(prod.whatsapp||brand.phone)h+='<a href="https://wa.me/'+(prod.whatsapp||brand.phone||'').replace(/[^0-9]/g,'')+'" target="_blank" class="btn btn-outline" style="text-decoration:none;flex:1">💬 WhatsApp</a>';
+h+='</div>';return h}
+
+/* ====== ARTICLES ====== */
+function pgArticles(){
+var articles=(DATA.articles||[]).filter(a=>a.published!==false).sort(function(a,b){return(b.date||'')>(a.date||'')?1:-1});
+var h='<div class="sec-title fade-in">📚 文章</div>';
+if(!articles.length)return h+'<div class="empty"><div class="empty-ico">📚</div>暫無文章</div>';
+articles.forEach(function(art){
+h+='<div class="art-card" onclick="S.selArticle=\''+art.id+'\';S.page=\'articleDetail\';R()">';
+if(art.cover)h+='<img src="'+esc(art.cover)+'" style="width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:10px">';
+h+='<div class="art-cat">'+(art.category||'')+'</div><div class="art-title">'+esc(art.title)+'</div>';
+if(art.excerpt)h+='<div class="art-excerpt">'+esc(art.excerpt)+'</div>';
+h+='<div class="art-date">'+esc(art.date||'')+'</div></div>'});return h}
+
+function pgArticleDetail(){
+var art=(DATA.articles||[]).find(a=>a.id===S.selArticle);
+if(!art){S.page='home';S.sub='articles';R();return''}
+var h='<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><button class="pg-back" onclick="S.page=\'home\';S.sub=\'articles\';R()">‹</button></div>';
+if(art.cover)h+='<img src="'+esc(art.cover)+'" style="width:100%;border-radius:16px;margin-bottom:16px;aspect-ratio:16/9;object-fit:cover">';
+h+='<h1 style="font-size:20px;font-weight:800;line-height:1.4;margin-bottom:8px">'+esc(art.title)+'</h1>';
+h+='<div style="font-size:11px;color:var(--g400);margin-bottom:20px">'+esc(art.date||'')+'</div>';
+h+='<div style="font-size:15px;line-height:2;color:var(--g700);white-space:pre-wrap">'+esc(art.content||'')+'</div>';
+if(art.videoUrl)h+='<a href="'+esc(art.videoUrl)+'" target="_blank" style="display:flex;align-items:center;gap:8px;margin-top:20px;padding:14px;background:var(--accent-l);border:1.5px solid rgba(108,92,231,.2);border-radius:12px;color:var(--accent);font-size:14px;font-weight:700;text-decoration:none">▶️ 睇影片</a>';
+return h}
+
+/* ====== INIT ====== */
+cloudLoad(function(){R()});
+</script>
+</body>
+</html>
